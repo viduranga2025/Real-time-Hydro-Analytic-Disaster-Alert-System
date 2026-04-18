@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloodGuard SL - Real-time Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <header class="main-header">
+            <div class="brand">
+                <i class="fa-solid fa-droplet-slash"></i>
+                <h1>FloodGuard <span>SL</span></h1>
+            </div>
+            <div class="status-indicator" id="overallStatus">Normal</div>
+        </header>
+
+        <main class="content">
+            <div class="card chart-card">
+                <div class="card-header">
+                    <h3>Kelani River Level (m)</h3>
+                    <span class="live-pulse">LIVE</span>
+                </div>
+                <canvas id="waterChart"></canvas>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <small>Current Depth</small>
+                    <h2 id="currentDepth">3.2m</h2>
+                </div>
+                <div class="stat-box">
+                    <small>Risk Level</small>
+                    <h2 id="riskPercent">25%</h2>
+                </div>
+            </div>
+
+            <section class="alerts-panel" id="alertsPanel">
+                <h3><i class="fa-solid fa-triangle-exclamation"></i> Emergency Alerts</h3>
+                <div id="alertContainer">
+                    <p class="empty-msg">No active alerts for your area.</p>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-bar">
+            <div class="nav-btn active"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="nav-btn"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div class="nav-btn"><i class="fa-solid fa-bullhorn"></i></div>
+            <div class="nav-item"><i class="fa-solid fa-gear"></i></div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
